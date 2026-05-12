@@ -1,0 +1,260 @@
+/* W3C Second Screen Working Group — Custom Styles */
+
+/* Layout */
+
+.wg-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-block: 1rem 3rem;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .wg-layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+}
+
+.wg-main {
+  min-width: 0;
+}
+
+.wg-main > * + * {
+  margin-block-start: 1.25rem;
+}
+
+/* Hero */
+
+.wg-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-bottom: 3px solid #005a9c;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.wg-hero__content > * + * {
+  margin-block-start: 1rem;
+}
+
+.wg-hero__media {
+  justify-self: center;
+  order: -1;
+}
+
+.wg-hero__media img {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .wg-hero {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .wg-hero__media {
+    order: 0;
+    justify-self: end;
+  }
+
+  .wg-hero__media img {
+    width: 14rem;
+  }
+}
+
+.wg-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  color: #111;
+}
+
+.wg-info {
+  margin: 0;
+  max-inline-size: 65ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* Content sections */
+
+.wg-section {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 0.25rem;
+}
+
+.wg-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #111;
+}
+
+.wg-section p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.wg-section p + p {
+  margin-block-start: 0.75rem;
+}
+
+.wg-section ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  line-height: 1.7;
+}
+
+.wg-section li + li {
+  margin-block-start: 0.35rem;
+}
+
+/* Spec list */
+
+.wg-spec-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wg-spec-list li {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.wg-spec-list li:last-child {
+  border-bottom: none;
+}
+
+.wg-spec-list a {
+  font-weight: 500;
+}
+
+/* Contact */
+
+.wg-contact {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #005a9c;
+  background: #f8f9fa;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.wg-contact p {
+  margin: 0;
+}
+
+/* Sidebar */
+
+.wg-sidebar {
+  min-width: 0;
+}
+
+.wg-sidebar nav {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .wg-sidebar nav {
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+}
+
+.wg-sidebar-section {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 0.25rem;
+}
+
+.wg-sidebar-section h3 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #005a9c;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #005a9c;
+}
+
+.wg-sidebar-section h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wg-sidebar-section h3 a:hover {
+  text-decoration: underline;
+}
+
+.wg-sidebar-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wg-sidebar-section li + li {
+  border-block-start: 1px solid #e0e0e0;
+}
+
+.wg-sidebar-section a {
+  display: block;
+  padding-block: 0.5rem;
+  color: #005a9c;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.wg-sidebar-section a:hover,
+.wg-sidebar-section a:focus {
+  color: #002a56;
+  text-decoration: underline;
+}
+
+/* CTA */
+
+.wg-sidebar-cta {
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid #e0e0e0;
+}
+
+.wg-sidebar-cta p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+a.wg-cta,
+a.wg-cta:link,
+a.wg-cta:visited {
+  display: block;
+  padding: 0.625rem 1rem;
+  background: #005a9c;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 0.25rem;
+}
+
+a.wg-cta:hover,
+a.wg-cta:focus {
+  background: #003d6b;
+  color: #fff;
+  text-decoration: none;
+}
